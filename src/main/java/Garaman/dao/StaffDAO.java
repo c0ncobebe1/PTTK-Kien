@@ -10,7 +10,7 @@ public class StaffDAO extends DAO {
     }
 
     public  String getStaffPosition(int memberId) {
-        String query = "SELECT position FROM tblStaff WHERE tblMemberId = ?";
+        String query = "SELECT position FROM tblStaff WHERE tblUserId = ?";
         try (PreparedStatement stmt = con.prepareStatement(query)) {
 
             stmt.setInt(1, memberId);

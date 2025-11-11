@@ -12,14 +12,14 @@ TRUNCATE TABLE tblSparePartReceipt;
 TRUNCATE TABLE tblSparePart;
 TRUNCATE TABLE tblSupplier;
 TRUNCATE TABLE tblWarehouseStaff;
-TRUNCATE TABLE tblTechnician;
+TRUNCATE TABLE tblTechnicalStaff;
 TRUNCATE TABLE tblStaff;
-TRUNCATE TABLE tblMember;
+TRUNCATE TABLE tblUser;
 
 -- ===================================================
 -- 1️⃣ DỮ LIỆU NHÂN SỰ
 -- ===================================================
-INSERT INTO tblMember (name, username, password, birthday, address, email, phoneNumber, role, gender) VALUES
+INSERT INTO tblUser (name, username, password, birthday, address, email, phoneNumber, role, gender) VALUES
                                                                                                           ('Nguyễn Trung Kiên', 'manager', '1', '1995-05-10', 'Hà Nội', 'kien.nv@gmail.com', '0901233567', 'Customer', 'Male'),
                                                                                                           ('Trần Thị B', 'sales_b', '1', '1990-11-20', 'Đà Nẵng', 'b.tt@example.com', '0912345678', 'Staff', 'Female'),
                                                                                                           ('Lê Văn C', 'warehouse_c', '1', '1985-01-15', 'Hải Phòng', 'c.lv@example.com', '0923456789', 'Staff', 'Male'),
@@ -27,11 +27,11 @@ INSERT INTO tblMember (name, username, password, birthday, address, email, phone
                                                                                                           ('Phan Trọng G', 'customer_g', '1', '1988-02-29', 'Huế', 'g.pt@example.com', '0961122334', 'Customer', 'Male'),
                                                                                                           ('Nguyễn Trung Kiên', 'kien', '1', '2004-11-18', 'Thái Nguyên', 'kien@gmail.com', '0385183985', 'Staff', 'Male');
 
-INSERT INTO tblStaff (tblMemberId, position) VALUES
+INSERT INTO tblStaff (tblUserId, position) VALUES
                                                  (2, 'Sales'), (3, 'Warehouse'), (4, 'Technician'),
                                                  (6, 'Manager'), (12, 'Sales'), (13, 'Sales');
 
-INSERT INTO tblTechnician (tblStaffId, skills) VALUES
+INSERT INTO tblTechnicalStaff (tblStaffId, skills) VALUES
     (4, 'Engine Repair, Suspension, Brakes');
 
 -- Warehouse Staff (nhân viên kho)
@@ -358,7 +358,7 @@ INSERT INTO tblInvoice (id, invoiceDate, totalAmount, tblCustomerId, tblSalesSta
 VALUES (1, '2025-10-20', 1230000, 1, 2);
 INSERT INTO tblRequest (id, type, description, requestDate, status, tblCustomerId, tblInvoiceId, tblSalesStaffId)
 VALUES (1, 'Repair', 'Sửa phanh & thay lọc dầu', '2025-10-19', 'Completed', 1, 1, 2);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 1, 2, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 1, 1), (1, 1, 2);
@@ -366,7 +366,7 @@ VALUES (1, 1, 1), (1, 1, 2);
 -- Hóa đơn 2
 INSERT INTO tblInvoice VALUES (2, '2025-10-23', 370000, 5, 12);
 INSERT INTO tblRequest VALUES (2, 'Maintenance', 'Thay nhớt + bugi', '2025-10-22', 'Completed', 5, 2, 12);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 2, 1, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (2, 2, 3);
@@ -374,7 +374,7 @@ VALUES (2, 2, 3);
 -- Hóa đơn 3
 INSERT INTO tblInvoice VALUES (3, '2025-10-26', 150000, 7, 2);
 INSERT INTO tblRequest VALUES (3, 'Inspection', 'Kiểm tra tổng quát', '2025-10-26', 'Completed', 7, 3, 2);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 3, 3, 4);
 
 -- Hóa đơn 4
@@ -386,7 +386,7 @@ VALUES (3, 4, 3), (1, 4, 4);
 -- Hóa đơn 5
 INSERT INTO tblInvoice VALUES (5, '2025-10-28', 600000, 9, 2);
 INSERT INTO tblRequest VALUES (5, 'Maintenance', 'Thay nhớt 2 xe', '2025-10-28', 'Completed', 9, 5, 2);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (2, 5, 1, 4);
 
 -- Hóa đơn 6
@@ -398,7 +398,7 @@ VALUES (1, 6, 2);
 -- Hóa đơn 7
 INSERT INTO tblInvoice VALUES (7, '2025-10-30', 580000, 8, 13);
 INSERT INTO tblRequest VALUES (7, 'Repair', 'Sửa phanh + thay lọc dầu', '2025-10-30', 'Completed', 8, 7, 13);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 7, 2, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 7, 1);
@@ -406,7 +406,7 @@ VALUES (1, 7, 1);
 -- Hóa đơn 8
 INSERT INTO tblInvoice VALUES (8, '2025-10-31', 185000, 10, 12);
 INSERT INTO tblRequest VALUES (8, 'Repair', 'Thay bugi + kiểm tra', '2025-10-31', 'Completed', 10, 8, 12);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 8, 3, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 8, 3);
@@ -414,7 +414,7 @@ VALUES (1, 8, 3);
 -- Hóa đơn 9
 INSERT INTO tblInvoice VALUES (9, '2025-11-01', 880000, 6, 13);
 INSERT INTO tblRequest VALUES (9, 'Maintenance', 'Thay nhớt + sửa phanh', '2025-11-01', 'Completed', 6, 9, 13);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 9, 1, 4), (1, 9, 2, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 9, 1);
@@ -422,7 +422,7 @@ VALUES (1, 9, 1);
 -- Hóa đơn 10
 INSERT INTO tblInvoice VALUES (10, '2025-11-02', 180000, 5, 2);
 INSERT INTO tblRequest VALUES (10, 'Maintenance', 'Vệ sinh lọc gió + thay lọc dầu', '2025-11-02', 'Completed', 5, 10, 2);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 10, 4, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 10, 1);
@@ -431,7 +431,7 @@ VALUES (1, 10, 1);
 -- Hóa đơn 11 
 INSERT INTO tblInvoice VALUES (11, '2025-10-25', 880000, 7, 12);
 INSERT INTO tblRequest VALUES (11, 'Repair', 'Sửa phanh + thay dầu', '2025-10-25', 'Completed', 7, 11, 12);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 11, 1, 4), (1, 11, 2, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 11, 1);
@@ -439,19 +439,19 @@ VALUES (1, 11, 1);
 -- Hóa đơn 12
 INSERT INTO tblInvoice VALUES (12, '2025-11-03', 150000, 9, 13);
 INSERT INTO tblRequest VALUES (12, 'Inspection', 'Kiểm tra xe định kỳ', '2025-11-03', 'Completed', 9, 12, 13);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 12, 3, 4);
 
 -- Hóa đơn 13
 INSERT INTO tblInvoice VALUES (13, '2025-11-10', 400000, 1, 2);
 INSERT INTO tblRequest VALUES (13, 'Maintenance', 'Thay nhớt + vệ sinh lọc gió', '2025-11-10', 'Completed', 1, 13, 2);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 13, 1, 4), (1, 13, 4, 4);
 
 -- Hóa đơn 14 - Giữa tháng 11
 INSERT INTO tblInvoice VALUES (14, '2025-11-15', 1150000, 5, 12);
 INSERT INTO tblRequest VALUES (14, 'Repair', 'Sửa phanh + thay má phanh', '2025-11-15', 'Completed', 5, 14, 12);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 14, 2, 4);
 INSERT INTO tblSparePartRequest (quantity, tblRequestId, tblSparePartId)
 VALUES (1, 14, 2);
@@ -459,7 +459,7 @@ VALUES (1, 14, 2);
 -- Hóa đơn 15
 INSERT INTO tblInvoice VALUES (15, '2025-11-25', 300000, 8, 13);
 INSERT INTO tblRequest VALUES (15, 'Maintenance', 'Thay nhớt định kỳ', '2025-11-25', 'Completed', 8, 15, 13);
-INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicianId)
+INSERT INTO tblServiceRequest (quantity, tblRequestId, tblServiceId, tblTechnicalStaffId)
 VALUES (1, 15, 1, 4);
 
 -- Hóa đơn 16

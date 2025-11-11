@@ -8,7 +8,7 @@ public class UserDAO extends DAO {
     public UserDAO() { super(); }
 
     public User login(String username, String password) {
-        String query = "SELECT * FROM tblMember WHERE username = ? AND password = ?";
+        String query = "SELECT * FROM tblUser WHERE username = ? AND password = ?";
         User member = null;
 
         try (PreparedStatement stmt = con.prepareStatement(query)) {

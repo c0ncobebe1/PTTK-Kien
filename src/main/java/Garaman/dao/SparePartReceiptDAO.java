@@ -21,7 +21,7 @@ public class SparePartReceiptDAO extends DAO {
                 m.name as WarehouseStaffName
             FROM tblSparePartReceipt spr
             LEFT JOIN tblWarehouseStaff ws ON spr.tblWarehouseStaffId = ws.id
-            LEFT JOIN tblMember m ON ws.tblUserId = m.id
+            LEFT JOIN tblUser m ON ws.tblUserId = m.id
             LEFT JOIN tblSparePartReceiptDetail sprd ON spr.id = sprd.tblSparePartReceiptId
             WHERE spr.tblSupplierId = ?
             GROUP BY spr.id, spr.receiptDate, ws.id, m.name
@@ -64,7 +64,7 @@ public class SparePartReceiptDAO extends DAO {
                 m.name as WarehouseStaffName
             FROM tblSparePartReceipt spr
             LEFT JOIN tblWarehouseStaff ws ON spr.tblWarehouseStaffId = ws.id
-            LEFT JOIN tblMember m ON ws.tblUserId = m.id
+            LEFT JOIN tblUser m ON ws.tblUserId = m.id
             LEFT JOIN tblSparePartReceiptDetail sprd ON spr.id = sprd.tblSparePartReceiptId
             WHERE spr.id = ?
             GROUP BY spr.id, spr.receiptDate, ws.id, m.name

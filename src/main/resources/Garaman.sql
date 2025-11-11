@@ -5,9 +5,9 @@ CREATE DATABASE IF NOT EXISTS garaman;
 USE garaman;
 
 -- ==========================
--- 1. MEMBER (cha)
+-- 1. USER (cha)
 -- ==========================
-CREATE TABLE tblMember (
+CREATE TABLE tblUser (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255),
     username VARCHAR(255) UNIQUE NOT NULL,
@@ -21,22 +21,22 @@ CREATE TABLE tblMember (
 );
 
 -- ==========================
--- 2. STAFF (kế thừa MEMBER)
+-- 2. STAFF (kế thừa USER)
 -- ==========================
 CREATE TABLE tblStaff (
-    tblMemberId INT PRIMARY KEY,
+    tblUserId INT PRIMARY KEY,
     position VARCHAR(255),
-    FOREIGN KEY (tblMemberId) REFERENCES tblMember(id)
+    FOREIGN KEY (tblUserId) REFERENCES tblUser(id)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 -- ==========================
--- 3. TECHNICIAN (kế thừa STAFF)
+-- 3. TECHNICAL STAFF (kế thừa STAFF)
 -- ==========================
-CREATE TABLE tblTechnician (
+CREATE TABLE tblTechnicalStaff (
     tblStaffId INT PRIMARY KEY,
     skills VARCHAR(255),
-    FOREIGN KEY (tblStaffId) REFERENCES tblStaff(tblMemberId)
+    FOREIGN KEY (tblStaffId) REFERENCES tblStaff(tblUserId)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
@@ -46,7 +46,7 @@ CREATE TABLE tblTechnician (
 CREATE TABLE tblWarehouseStaff (
     id INT AUTO_INCREMENT PRIMARY KEY,
     tblUserId INT UNIQUE NOT NULL,
-    FOREIGN KEY (tblUserId) REFERENCES tblMember(id)
+    FOREIGN KEY (tblUserId) REFERENCES tblUser(id)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
@@ -112,9 +112,9 @@ CREATE TABLE tblInvoice (
     totalAmount DECIMAL(18,3),
     tblCustomerId INT,
     tblSalesStaffId INT,
-    FOREIGN KEY (tblCustomerId) REFERENCES tblMember(id)
+    FOREIGN KEY (tblCustomerId) REFERENCES tblUser(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
-    FOREIGN KEY (tblSalesStaffId) REFERENCES tblStaff(tblMemberId)
+    FOREIGN KEY (tblSalesStaffId) REFERENCES tblStaff(tblUserId)
         ON DELETE SET NULL ON UPDATE CASCADE
 );
 
@@ -130,11 +130,11 @@ CREATE TABLE tblRequest (
     tblCustomerId INT,
     tblInvoiceId INT,
     tblSalesStaffId INT,
-    FOREIGN KEY (tblCustomerId) REFERENCES tblMember(id)
+    FOREIGN KEY (tblCustomerId) REFERENCES tblUser(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (tblInvoiceId) REFERENCES tblInvoice(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
-    FOREIGN KEY (tblSalesStaffId) REFERENCES tblStaff(tblMemberId)
+    FOREIGN KEY (tblSalesStaffId) REFERENCES tblStaff(tblUserId)
         ON DELETE SET NULL ON UPDATE CASCADE
 );
 
@@ -170,12 +170,12 @@ CREATE TABLE tblServiceRequest (
     quantity INT,
     tblRequestId INT,
     tblServiceId INT,
-    tblTechnicianId INT,
+    tblTechnicalStaffId INT,
     FOREIGN KEY (tblRequestId) REFERENCES tblRequest(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (tblServiceId) REFERENCES tblService(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
-    FOREIGN KEY (tblTechnicianId) REFERENCES tblTechnician(tblStaffId)
+    FOREIGN KEY (tblTechnicalStaffId) REFERENCES tblTechnicalStaff(tblStaffId)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
@@ -188,6 +188,6 @@ CREATE TABLE tblAppointment (
     appointmentTime TIME,
     status VARCHAR(255),
     tblCustomerId INT,
-    FOREIGN KEY (tblCustomerId) REFERENCES tblMember(id)
+    FOREIGN KEY (tblCustomerId) REFERENCES tblUser(id)
         ON DELETE CASCADE ON UPDATE CASCADE
 );

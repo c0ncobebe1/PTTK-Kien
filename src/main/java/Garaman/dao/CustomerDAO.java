@@ -11,7 +11,7 @@ public class CustomerDAO extends DAO{
     }
     public boolean updateProfile(Customer m) {
         String sql = """
-            UPDATE tblMember
+            UPDATE tblUser
             SET name=?, address=?, email=?, phoneNumber=?
             WHERE id=?
         """;
